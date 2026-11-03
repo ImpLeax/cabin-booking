@@ -1,0 +1,21 @@
+[project]
+name = "cabin-booking"
+version = "0.0.0"
+description = "Small cabin booking site used as a Git training repository"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.37",
+    "uvicorn>=0.58",
+]
+
+[dependency-groups]
+dev = ["httpx2>=2.18", "pytest>=9.2"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
