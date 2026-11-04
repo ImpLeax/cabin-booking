@@ -1,0 +1,41 @@
+:root {
+  --page: #f6f3ec;
+  --text: #2b2a27;
+  --accent: #7a5c3a;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 17px/1.5 Georgia, serif;
+}
+
+header, main, footer {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+}
+
+a {
+  color: var(--accent);
+}
+
+.logo {
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav a {
+  margin-left: 16px;
+}
+
+footer {
+  opacity: 0.7;
+  font-size: 14px;
+}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Our cabins</h1>
+<ul class="cabins">
+  {% for cabin in cabins %}
+  <li class="cabin">
+    <h2>{{ cabin.name }}</h2>
+    <p>{{ cabin.description }}</p>
+    <p class="rate">{{ cabin.nightly_rate }} UAH per night, up to {{ cabin.max_guests }} guests</p>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}
