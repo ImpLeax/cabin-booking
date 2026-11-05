@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ cabin.name }}{% endblock %}
+{% block content %}
+<h1>{{ cabin.name }}</h1>
+<p>{{ cabin.description }}</p>
+<p class="rate">{{ cabin.nightly_rate }} UAH per night, up to {{ cabin.max_guests }} guests</p>
+{% endblock %}
