@@ -1,0 +1,29 @@
+"""Create and list bookings."""
+
+from contextlib import closing
+from datetime import date
+
+from app.db import connect
+
+
+class BookingError(ValueError):
+    """The booking breaks a rule; the message is shown to the guest."""
+
+
+def create_booking(cabin_slug: str, guest_name: str, check_in: date, check_out: date) -> None:
+    with closing(connect()) as conn, conn:
+        taken = conn.execute(
+            "SELECT 1 FROM bookings WHERE cabin_slug = ? AND check_in < ? AND check_out > ?",
+            (cabin_slug, check_out.isoformat(), check_in.isoformat()),
+        ).fetchone()
+        if taken:
+            raise BookingError("These dates are already taken.")
+        conn.execute(
+            "INSERT INTO bookings (cabin_slug, guest_name, check_in, check_out) VALUES (?, ?, ?, ?)",
+            (cabin_slug, guest_name, check_in.isoformat(), check_out.isoformat()),
+        )
+
+
+def list_bookings() -> list:
+    with closing(connect()) as conn:
+        return conn.execute("SELECT * FROM bookings ORDER BY check_in").fetchall()
