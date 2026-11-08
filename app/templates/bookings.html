@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Bookings{% endblock %}
+{% block content %}
+<h1>Bookings</h1>
+{% if bookings %}
+<table>
+  <tr><th>Cabin</th><th>Guest</th><th>Check-in</th><th>Check-out</th></tr>
+  {% for booking in bookings %}
+  <tr><td>{{ booking.cabin_slug }}</td><td>{{ booking.guest_name }}</td><td>{{ booking.check_in }}</td><td>{{ booking.check_out }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No bookings yet.</p>
+{% endif %}
+{% endblock %}

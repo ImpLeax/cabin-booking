@@ -1,7 +1,7 @@
 :root {
-  --page: #f6f3ec;
+  --page: #eef4ea;
   --text: #2b2a27;
-  --accent: #7a5c3a;
+  --accent: #2f6b45;
 }
 
 body {
@@ -38,4 +38,38 @@ nav a {
 footer {
   opacity: 0.7;
   font-size: 14px;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+  max-width: 320px;
+}
+
+input, button {
+  font: inherit;
+  padding: 6px 10px;
+}
+
+button {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 8px;
+  border-bottom: 1px solid var(--accent);
+  text-align: left;
+}
+
+.error {
+  color: #b3261e;
+  font-weight: bold;
 }
