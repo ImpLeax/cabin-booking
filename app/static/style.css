@@ -1,14 +1,18 @@
 :root {
-  --page: #eef4ea;
+  --page: #e8f0f5;
+  --card: #ffffff;
+  --roof: #5b4334;
+  --sky: #8ec5e8;
+  --snow: #f4fafd;
   --text: #2b2a27;
-  --accent: #2f6b45;
+  --accent: #1f5f8b;
 }
 
 body {
   margin: 0;
   background: var(--page);
   color: var(--text);
-  font: 17px/1.5 Georgia, serif;
+  font: 17px/1.5 system-ui, sans-serif;
 }
 
 header, main, footer {
@@ -72,4 +76,31 @@ th, td {
 .error {
   color: #b3261e;
   font-weight: bold;
+}
+
+.cabins {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.cabin {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+}
+
+.cabin > :not(.scene) {
+  margin-left: 18px;
+  margin-right: 18px;
+}
+
+.scene {
+  height: 130px;
+  background:
+    conic-gradient(from 135deg at 50% 30%, var(--roof) 90deg, transparent 0) center bottom / 110px 100px no-repeat,
+    linear-gradient(var(--sky), var(--snow));
 }
