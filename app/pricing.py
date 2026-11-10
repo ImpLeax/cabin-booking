@@ -2,6 +2,8 @@
 
 from datetime import date
 
+CLEANING_FEE = 300
+
 
 def count_nights(check_in: date, check_out: date) -> int:
     """Number of nights between two dates: 10 Jan to 12 Jan is 2 nights."""
@@ -11,4 +13,4 @@ def count_nights(check_in: date, check_out: date) -> int:
 
 def total_price(nightly_rate: int, nights: int) -> int:
     """Full price of a stay."""
-    return nightly_rate * nights
+    return nightly_rate * nights + CLEANING_FEE
