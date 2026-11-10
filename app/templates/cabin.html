@@ -10,6 +10,7 @@
   <label>Name <input name="guest_name" required></label>
   <label>Check-in <input type="date" name="check_in" required></label>
   <label>Check-out <input type="date" name="check_out" required></label>
+  <label>Guests <input type="number" name="guests" min="1" max="{{ cabin.max_guests }}" value="1" required></label>
   <button>Book</button>
 </form>
 {% endblock %}

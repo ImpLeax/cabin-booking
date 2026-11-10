@@ -41,12 +41,13 @@ def book_cabin(
     guest_name: Annotated[str, Form()],
     check_in: Annotated[date, Form()],
     check_out: Annotated[date, Form()],
+    guests: Annotated[int, Form()],
 ):
     cabin = get_cabin(slug)
     if cabin is None:
         raise HTTPException(status_code=404, detail="No such cabin")
     try:
-        create_booking(slug, guest_name, check_in, check_out)
+        create_booking(slug, guest_name, check_in, check_out, guests)
     except BookingError as error:
         context = {"cabin": cabin, "error": str(error)}
         return templates.TemplateResponse(request=request, name="cabin.html", context=context, status_code=400)

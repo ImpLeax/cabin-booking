@@ -25,3 +25,8 @@ def test_new_guest_can_arrive_on_check_out_day():
 def test_check_out_must_be_after_check_in():
     with pytest.raises(BookingError):
         create_booking("pine", "Marta", date(2027, 1, 12), date(2027, 1, 10))
+
+
+def test_guest_limit():
+    with pytest.raises(BookingError):
+        create_booking("pine", "Marta", date(2027, 1, 10), date(2027, 1, 12), guests=3)
