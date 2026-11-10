@@ -10,7 +10,8 @@ CREATE TABLE IF NOT EXISTS bookings (
     cabin_slug TEXT NOT NULL,
     guest_name TEXT NOT NULL,
     check_in TEXT NOT NULL,
-    check_out TEXT NOT NULL
+    check_out TEXT NOT NULL,
+    guests INTEGER NOT NULL
 )
 """
 

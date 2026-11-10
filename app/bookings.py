@@ -10,7 +10,7 @@ class BookingError(ValueError):
     """The booking breaks a rule; the message is shown to the guest."""
 
 
-def create_booking(cabin_slug: str, guest_name: str, check_in: date, check_out: date) -> None:
+def create_booking(cabin_slug: str, guest_name: str, check_in: date, check_out: date, guests: int = 1) -> None:
     if check_out <= check_in:
         raise BookingError("Check-out must be after check-in.")
     with closing(connect()) as conn, conn:
@@ -21,8 +21,8 @@ def create_booking(cabin_slug: str, guest_name: str, check_in: date, check_out: 
         if taken:
             raise BookingError("These dates are already taken.")
         conn.execute(
-            "INSERT INTO bookings (cabin_slug, guest_name, check_in, check_out) VALUES (?, ?, ?, ?)",
-            (cabin_slug, guest_name, check_in.isoformat(), check_out.isoformat()),
+            "INSERT INTO bookings (cabin_slug, guest_name, check_in, check_out, guests) VALUES (?, ?, ?, ?, ?)",
+            (cabin_slug, guest_name, check_in.isoformat(), check_out.isoformat(), guests),
         )
 
 
