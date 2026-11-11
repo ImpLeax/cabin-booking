@@ -12,6 +12,7 @@ from fastapi.templating import Jinja2Templates
 from app import __version__
 from app.bookings import BookingError, create_booking, list_bookings
 from app.cabins import CABINS, get_cabin
+from app.pricing import count_nights, total_price
 
 BASE_DIR = Path(__file__).parent
 
@@ -27,11 +28,19 @@ def index(request: Request):
 
 
 @app.get("/cabins/{slug}", response_class=HTMLResponse)
-def cabin_page(request: Request, slug: str):
+def cabin_page(request: Request, slug: str, check_in: date | None = None, check_out: date | None = None):
     cabin = get_cabin(slug)
     if cabin is None:
         raise HTTPException(status_code=404, detail="No such cabin")
-    return templates.TemplateResponse(request=request, name="cabin.html", context={"cabin": cabin})
+    quote = None
+    if check_in and check_out:
+        nights = count_nights(check_in, check_out)
+        quote = {
+            "nights": nights,
+            "total": total_price(cabin.nightly_rate, nights),
+        }
+    context = {"cabin": cabin, "check_in": check_in, "check_out": check_out, "quote": quote}
+    return templates.TemplateResponse(request=request, name="cabin.html", context=context)
 
 
 @app.post("/cabins/{slug}/book")

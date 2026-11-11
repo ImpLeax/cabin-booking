@@ -4,6 +4,19 @@
 <h1>{{ cabin.name }}</h1>
 <p>{{ cabin.description }}</p>
 <p class="rate">{{ cabin.nightly_rate }} UAH per night, up to {{ cabin.max_guests }} guests</p>
+<h2>Check the price</h2>
+<form method="get">
+  <label>Check-in <input type="date" name="check_in" value="{{ check_in or '' }}" required></label>
+  <label>Check-out <input type="date" name="check_out" value="{{ check_out or '' }}" required></label>
+  <button>Show price</button>
+</form>
+{% if quote %}
+<div class="quote">
+  <p>{{ quote.nights }} nights</p>
+  <p class="quote-total">Total: {{ quote.total }} UAH</p>
+</div>
+{% endif %}
+
 <h2>Book this cabin</h2>
 {% if error %}<p class="error">{{ error }}</p>{% endif %}
 <form method="post" action="/cabins/{{ cabin.slug }}/book">
