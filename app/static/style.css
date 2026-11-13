@@ -1,11 +1,11 @@
 :root {
-  --page: #e8f0f5;
-  --card: #ffffff;
-  --roof: #5b4334;
-  --sky: #8ec5e8;
-  --snow: #f4fafd;
-  --text: #2b2a27;
-  --accent: #1f5f8b;
+  --page: #14202b;
+  --card: #1f3040;
+  --roof: #0b1219;
+  --sky: #0d1b3d;
+  --snow: #e0913a;
+  --text: #e9eef2;
+  --accent: #e0913a;
 }
 
 body {
