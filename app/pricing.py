@@ -2,7 +2,7 @@
 
 from datetime import date
 
-CLEANING_FEE = 300
+CLEANING_FEE = 450
 
 
 def count_nights(check_in: date, check_out: date) -> int:
