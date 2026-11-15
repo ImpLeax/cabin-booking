@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Our cabins</h1>
+<form method="get">
+  <label>Guests <input type="number" name="guests" min="1" max="6" value="{{ guests }}"></label>
+  <button>Filter</button>
+</form>
 <ul class="cabins">
   {% for cabin in cabins %}
   <li class="cabin">

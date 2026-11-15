@@ -25,3 +25,9 @@ def test_unknown_cabin_is_404():
 def test_quote_is_shown_for_chosen_dates():
     page = client.get("/cabins/pine?check_in=2027-01-10&check_out=2027-01-12")
     assert "Total:" in page.text
+
+
+def test_filter_by_guests():
+    page = client.get("/?guests=5")
+    assert "Ridge" in page.text
+    assert "Pine" not in page.text

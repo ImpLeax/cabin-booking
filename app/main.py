@@ -23,8 +23,10 @@ templates.env.globals["version"] = __version__
 
 
 @app.get("/", response_class=HTMLResponse)
-def index(request: Request):
-    return templates.TemplateResponse(request=request, name="index.html", context={"cabins": CABINS})
+def index(request: Request, guests: int = 1):
+    cabins = [cabin for cabin in CABINS if cabin.max_guests >= guests]
+    context = {"cabins": cabins, "guests": guests}
+    return templates.TemplateResponse(request=request, name="index.html", context=context)
 
 
 @app.get("/cabins/{slug}", response_class=HTMLResponse)
