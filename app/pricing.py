@@ -3,6 +3,8 @@
 from datetime import date
 
 CLEANING_FEE = 450
+LONG_STAY_NIGHTS = 7
+LONG_STAY_DISCOUNT_PERCENT = 10
 
 
 def count_nights(check_in: date, check_out: date) -> int:
@@ -13,4 +15,7 @@ def count_nights(check_in: date, check_out: date) -> int:
 
 def total_price(nightly_rate: int, nights: int) -> int:
     """Full price of a stay."""
-    return nightly_rate * nights + CLEANING_FEE
+    subtotal = nightly_rate * nights
+    if nights >= LONG_STAY_NIGHTS:
+        subtotal -= subtotal * LONG_STAY_DISCOUNT_PERCENT // 100
+    return subtotal + CLEANING_FEE
