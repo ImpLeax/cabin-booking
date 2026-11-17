@@ -12,6 +12,7 @@ from fastapi.templating import Jinja2Templates
 from app import __version__
 from app.bookings import BookingError, create_booking, list_bookings
 from app.cabins import CABINS, get_cabin
+from app.offers import weekly_offer
 from app.pricing import count_nights, total_price
 
 BASE_DIR = Path(__file__).parent
@@ -25,7 +26,8 @@ templates.env.globals["version"] = __version__
 @app.get("/", response_class=HTMLResponse)
 def index(request: Request, guests: int = 1):
     cabins = [cabin for cabin in CABINS if cabin.max_guests >= guests]
-    context = {"cabins": cabins, "guests": guests}
+    offers = {cabin.slug: weekly_offer(cabin) for cabin in cabins}
+    context = {"cabins": cabins, "guests": guests, "offers": offers}
     return templates.TemplateResponse(request=request, name="index.html", context=context)
 
 

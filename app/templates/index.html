@@ -12,6 +12,7 @@
     <h2><a href="/cabins/{{ cabin.slug }}">{{ cabin.name }}</a></h2>
     <p>{{ cabin.description }}</p>
     <p class="rate">{{ cabin.nightly_rate }} UAH per night, up to {{ cabin.max_guests }} guests</p>
+    <p class="offer">A week for {{ offers[cabin.slug] }} UAH</p>
   </li>
   {% endfor %}
 </ul>
