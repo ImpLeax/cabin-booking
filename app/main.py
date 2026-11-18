@@ -39,7 +39,7 @@ def cabin_page(request: Request, slug: str, check_in: date | None = None, check_
         nights = count_nights(check_in, check_out)
         quote = {
             "nights": nights,
-            "total": total_price(cabin.nightly_rate, nights),
+            "total": total_price(cabin.nightly_rate, check_in, check_out),
         }
     context = {"cabin": cabin, "check_in": check_in, "check_out": check_out, "quote": quote}
     return templates.TemplateResponse(request=request, name="cabin.html", context=context)

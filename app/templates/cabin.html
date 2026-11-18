@@ -5,6 +5,7 @@
 <p>{{ cabin.description }}</p>
 <p class="rate">{{ cabin.nightly_rate }} UAH per night, up to {{ cabin.max_guests }} guests</p>
 <h2>Check the price</h2>
+<p class="note">Friday and Saturday nights cost 20% more.</p>
 <form method="get">
   <label>Check-in <input type="date" name="check_in" value="{{ check_in or '' }}" required></label>
   <label>Check-out <input type="date" name="check_out" value="{{ check_out or '' }}" required></label>

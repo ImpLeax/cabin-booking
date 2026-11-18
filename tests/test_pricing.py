@@ -7,6 +7,11 @@ def test_check_out_day_is_not_a_night():
     assert count_nights(date(2027, 1, 10), date(2027, 1, 12)) == 2
 
 
-def test_total_price():
-    # 3 nights * 2000 + cleaning fee 450
-    assert total_price(2000, 3) == 6450
+def test_weekday_price():
+    # Monday to Thursday: 3 nights * 2000 + cleaning fee 450
+    assert total_price(2000, date(2027, 1, 11), date(2027, 1, 14)) == 6450
+
+
+def test_weekend_surcharge():
+    # Friday and Saturday nights cost 2400 each, plus the cleaning fee 450
+    assert total_price(2000, date(2027, 1, 15), date(2027, 1, 17)) == 5250
