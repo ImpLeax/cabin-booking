@@ -15,3 +15,8 @@ def test_weekday_price():
 def test_weekend_surcharge():
     # Friday and Saturday nights cost 2400 each, plus the cleaning fee 450
     assert total_price(2000, date(2027, 1, 15), date(2027, 1, 17)) == 5250
+
+
+def test_long_stay_discount():
+    # 5 nights * 2000 + 2 nights * 2400 = 14800, minus 10% = 13320, plus the cleaning fee 450
+    assert total_price(2000, date(2027, 1, 11), date(2027, 1, 18)) == 13770
