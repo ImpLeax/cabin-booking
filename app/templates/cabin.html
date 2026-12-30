@@ -15,6 +15,7 @@
 {% if quote %}
 <div class="quote">
   <p>{{ quote.nights }} nights</p>
+  <p>Average per night: {{ quote.nights_avg}} UAH</p>
   <p class="quote-total">Total: {{ quote.total }} UAH</p>
 </div>
 {% endif %}
