@@ -38,10 +38,13 @@ def cabin_page(request: Request, slug: str, check_in: date | None = None, check_
         raise HTTPException(status_code=404, detail="No such cabin")
     quote = None
     if check_in and check_out:
+        total = total_price(cabin.nightly_rate, check_in, check_out)
         nights = count_nights(check_in, check_out)
+        nights_avg = total // nights
         quote = {
             "nights": nights,
-            "total": total_price(cabin.nightly_rate, check_in, check_out),
+            "nights_avg": nights_avg,
+            "total": total,
         }
     context = {"cabin": cabin, "check_in": check_in, "check_out": check_out, "quote": quote}
     return templates.TemplateResponse(request=request, name="cabin.html", context=context)
