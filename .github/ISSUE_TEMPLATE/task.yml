@@ -1,0 +1,27 @@
+name: Task
+description: A new feature or a change
+labels: [enhancement]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why is it needed? Who has the problem?
+    validations:
+      required: true
+  - type: textarea
+    id: work
+    attributes:
+      label: What to do
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: A checklist that anyone can verify.
+      value: |
+        - [ ]
+        - [ ] Tests are added or updated
+    validations:
+      required: true
