@@ -14,7 +14,7 @@ class Cabin:
 
 CABINS = [
     Cabin("pine", "Pine", "A small cabin for two at the edge of the forest.", 2000, 2),
-    Cabin("lake", "Lake", "Wide windows, a terrace and a view of the water.", 280, 4),
+    Cabin("lake", "Lake", "Wide windows, a terrace and a view of the water.", 2600, 4),
     Cabin("ridge", "Ridge", "The largest cabin, high on the slope, with a sauna.", 3200, 6),
 ]
 
